@@ -63,6 +63,6 @@ Smart-Curriculum-Activity-Attendance-Web-Application/
 ## Developed By
 **Hema Durai**
 
-Department of Computer Science and Engineering
+Department of Electronics and communication Engineering
 
 Academic Mini Project
