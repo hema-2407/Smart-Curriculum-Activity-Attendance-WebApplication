@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Activity Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Activity Management</h1>
+
+    <div class="card">
+
+        <h3>Activity Name</h3>
+
+        <input
+            type="text"
+            id="activity_name"
+            placeholder="Enter Activity Name"
+        >
+
+        <br><br>
+
+        <h3>Description</h3>
+
+        <textarea
+            id="description"
+            rows="5"
+            cols="40"
+            placeholder="Enter Description"
+        ></textarea>
+
+        <br><br>
+
+        <button onclick="createActivity()">
+            Create Activity
+        </button>
+
+    </div>
+
+<script>
+
+function createActivity() {
+
+    const activity =
+    document.getElementById("activity_name").value;
+
+    const description =
+    document.getElementById("description").value;
+
+    if(activity === "" || description === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let activities =
+    JSON.parse(localStorage.getItem("activities")) || [];
+
+    activities.push({
+        activity: activity,
+        description: description
+    });
+
+    localStorage.setItem(
+        "activities",
+        JSON.stringify(activities)
+    );
+
+    alert(
+        "Activity Created Successfully!\n\n" +
+        "Activity: " + activity +
+        "\nDescription: " + description
+    );
+
+    document.getElementById("activity_name").value = "";
+    document.getElementById("description").value = "";
+}
+
+</script>
+
+</body>
+</html>

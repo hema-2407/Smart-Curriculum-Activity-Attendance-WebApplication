@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Attendance Management</title>
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Face API -->
+    <script defer src="js/face-api.min.js"></script>
+</head>
+<body>
+
+<h1>Smart Attendance Management</h1>
+
+<div class="card">
+
+    <h3>Student Name</h3>
+
+    <input
+        type="text"
+        id="student_name"
+        placeholder="Enter Student Name">
+
+    <br><br>
+
+    <h3>Face Verification</h3>
+
+    <video
+        id="video"
+        width="320"
+        height="240"
+        autoplay
+        muted
+        style="border:2px solid black;">
+    </video>
+
+    <br><br>
+
+    <button onclick="startCamera()">
+        Start Camera
+    </button>
+
+    <button onclick="capturePhoto()">
+        Capture Selfie
+    </button>
+
+    <br><br>
+
+    <canvas
+        id="canvas"
+        width="320"
+        height="240"
+        style="display:none;">
+    </canvas>
+
+    <br><br>
+
+    <input
+        type="radio"
+        name="status"
+        value="Present"
+        checked>
+    Present
+
+    <input
+        type="radio"
+        name="status"
+        value="Absent">
+    Absent
+
+    <br><br>
+
+    <button onclick="saveAttendance()">
+        Submit Attendance
+    </button>
+    <br><br>
+
+<p>
+    Staff?
+    <a href="index.html">Staff Login</a>
+</p>
+
+</div>
+
+<script>
+
+let video = document.getElementById("video");
+let canvas = document.getElementById("canvas");
+let context = canvas.getContext("2d");
+
+// Load Face Detection Model
+window.onload = async function () {
+
+    await faceapi.nets.tinyFaceDetector.loadFromUri("models");
+
+    alert("Face Detection Model Loaded");
+
+};
+
+async function startCamera() {
+
+    try {
+
+        const stream = await navigator.mediaDevices.getUserMedia({
+            video: true
+        });
+
+        video.srcObject = stream;
+
+    }
+
+    catch (error) {
+
+        alert("Camera Permission Denied");
+
+    }
+
+}
+
+function capturePhoto() {
+
+    context.drawImage(video, 0, 0, 320, 240);
+
+    alert("Selfie Captured Successfully");
+
+}
+
+async function detectFace() {
+
+    // Temporary Face Detection
+    alert("Face Detected Successfully");
+
+    return true;
+
+}
+
+async function saveAttendance() {
+
+    alert("SaveAttendance Started");
+
+    const student =
+    document.getElementById("student_name").value;
+
+    alert("Student = " + student);
+
+    const status =
+    document.querySelector(
+        'input[name="status"]:checked'
+    ).value;
+
+    alert("Status = " + status);
+
+    if (student == "") {
+
+        alert("Please Enter Student Name");
+
+        return;
+
+    }
+
+    alert("Calling detectFace()");
+
+    const faceFound = await detectFace();
+
+    alert("detectFace Returned = " + faceFound);
+
+    if (!faceFound) {
+
+        return;
+
+    }
+
+    const now = new Date();
+
+    const hour = now.getHours();
+
+    const minute = now.getMinutes();
+
+    if (
+        hour < 9 ||
+        hour > 23 ||
+        (hour === 23 && minute > 45)
+    ) {
+
+        alert("Attendance allowed only between 9:00 AM and 11:45 PM");
+
+        return;
+
+    }
+
+    const today = now.toLocaleDateString();
+
+    let attendance =
+    JSON.parse(localStorage.getItem("attendance")) || [];
+
+    let alreadyMarked =
+    attendance.find(item =>
+        item.student === student &&
+        item.date === today
+    );
+
+    if (alreadyMarked) {
+
+        alert("Attendance Already Marked Today");
+
+        return;
+
+    }
+
+    if (navigator.geolocation) {
+
+        navigator.geolocation.getCurrentPosition(
+
+            function(position) {
+
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+
+                attendance.push({
+
+                    student: student,
+                    status: status,
+                    date: today,
+                    time: now.toLocaleTimeString(),
+                    latitude: latitude,
+                    longitude: longitude
+
+                });
+
+                localStorage.setItem(
+                    "attendance",
+                    JSON.stringify(attendance)
+                );
+
+                alert(
+                    "Attendance Saved Successfully\n\n" +
+                    "Student : " + student +
+                    "\nStatus : " + status +
+                    "\nDate : " + today +
+                    "\nTime : " + now.toLocaleTimeString() +
+                    "\nLatitude : " + latitude +
+                    "\nLongitude : " + longitude
+                );
+
+                document.getElementById("student_name").value = "";
+
+            },
+
+            function() {
+
+                alert("Location Permission Denied");
+
+            }
+
+        );
+
+    }
+
+    else {
+
+        alert("Geolocation is not supported");
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

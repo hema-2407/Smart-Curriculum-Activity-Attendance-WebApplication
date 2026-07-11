@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Curriculum Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Curriculum Management</h1>
+
+    <div class="card">
+
+        <h3>Subject Name</h3>
+
+        <input
+            type="text"
+            id="subject"
+            placeholder="Enter Subject Name"
+        >
+
+        <br><br>
+
+        <h3>Progress (%)</h3>
+
+        <input
+            type="number"
+            id="progress"
+            placeholder="Enter Progress"
+        >
+
+        <br><br>
+
+        <button onclick="saveCurriculum()">
+            Save Progress
+        </button>
+
+    </div>
+
+<script>
+
+function saveCurriculum() {
+
+    const subject =
+    document.getElementById("subject").value;
+
+    const progress =
+    document.getElementById("progress").value;
+
+    if(subject === "" || progress === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let curriculum =
+    JSON.parse(localStorage.getItem("curriculum")) || [];
+
+    curriculum.push({
+        subject: subject,
+        progress: progress
+    });
+
+    localStorage.setItem(
+        "curriculum",
+        JSON.stringify(curriculum)
+    );
+
+    alert(
+        "Curriculum Updated Successfully!\n\n" +
+        "Subject: " + subject +
+        "\nProgress: " + progress + "%"
+    );
+
+    document.getElementById("subject").value = "";
+    document.getElementById("progress").value = "";
+}
+
+</script>
+
+</body>
+</html>

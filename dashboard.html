@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Smart Curriculum Activity & Attendance Web Application</h1>
+
+<h2>Dashboard</h2>
+
+<div class="card">
+
+    <h3>Welcome to Smart Curriculum Management System</h3>
+
+    <p>
+        Manage Attendance, Activities,
+        Curriculum and Reports in one place.
+    </p>
+
+    <hr>
+
+    <h3>Attendance Summary</h3>
+
+    <p><b>Total Attendance :</b> <span id="totalAttendance">0</span></p>
+
+    <p><b>Present :</b> <span id="presentCount">0</span></p>
+
+    <p><b>Absent :</b> <span id="absentCount">0</span></p>
+
+</div>
+
+<br><br>
+
+<button onclick="openAttendance()">
+    Attendance
+</button>
+
+<button onclick="openActivities()">
+    Activities
+</button>
+
+<button onclick="openCurriculum()">
+    Curriculum
+</button>
+
+<button onclick="openReports()">
+    Reports
+</button>
+<br><br>
+
+<button onclick="logout()">
+    Logout
+</button>
+
+<script>
+    if(localStorage.getItem("loggedIn") != "true"){
+
+    alert("Please Login First");
+
+    window.location.href = "index.html";
+
+}
+let attendance =
+JSON.parse(localStorage.getItem("attendance")) || [];
+
+document.getElementById("totalAttendance").innerHTML =
+attendance.length;
+
+let present = attendance.filter(item =>
+item.status === "Present").length;
+
+let absent = attendance.filter(item =>
+item.status === "Absent").length;
+
+document.getElementById("presentCount").innerHTML =
+present;
+
+document.getElementById("absentCount").innerHTML =
+absent;
+function openAttendance() {
+    window.location.href = "attendance.html";
+}
+
+function openActivities() {
+    window.location.href = "activities.html";
+}
+
+function openCurriculum() {
+    window.location.href = "curriculum.html";
+}
+
+function openReports() {
+    window.location.href = "reports.html";
+}
+function logout() {
+
+    localStorage.removeItem("loggedIn");
+
+    alert("Logged Out Successfully");
+
+    window.location.href = "login.html";
+
+}
+
+</script>
+
+</body>
+</html>

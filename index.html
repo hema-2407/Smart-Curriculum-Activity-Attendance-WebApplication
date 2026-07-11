@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Curriculum Activity & Attendance Web Application</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Smart Curriculum Activity & Attendance Web Application</h1>
+
+<h2>Login</h2>
+
+<div class="card">
+
+    <h3>Login As</h3>
+
+    <label>
+        <input type="radio" name="role" value="staff" checked>
+        Staff
+    </label>
+
+    &nbsp;&nbsp;&nbsp;
+
+    <label>
+        <input type="radio" name="role" value="student">
+        Student
+    </label>
+
+    <br><br>
+
+    <label id="userLabel">Username</label><br>
+
+    <input
+        type="text"
+        id="username"
+        placeholder="Enter Username">
+
+    <br><br>
+
+    <div id="passwordDiv">
+
+        <label>Password</label><br>
+
+        <input
+            type="password"
+            id="password"
+            placeholder="Enter Password">
+
+    </div>
+
+    <br>
+
+    <button onclick="login()">
+        Login
+    </button>
+
+</div>
+
+<script>
+
+// Change Login Fields
+document.querySelectorAll('input[name="role"]').forEach(function(radio){
+
+    radio.addEventListener("change", function(){
+
+        if(this.value === "student"){
+
+            document.getElementById("userLabel").innerHTML =
+            "Student Name";
+
+            document.getElementById("username").placeholder =
+            "Enter Student Name";
+
+            document.getElementById("passwordDiv").style.display =
+            "none";
+
+        }
+
+        else{
+
+            document.getElementById("userLabel").innerHTML =
+            "Username";
+
+            document.getElementById("username").placeholder =
+            "Enter Username";
+
+            document.getElementById("passwordDiv").style.display =
+            "block";
+
+        }
+
+    });
+
+});
+
+function login(){
+
+    let role =
+    document.querySelector('input[name="role"]:checked').value;
+
+    let username =
+    document.getElementById("username").value.trim();
+
+    let password =
+    document.getElementById("password").value;
+
+    // Staff Login
+    if(role === "staff"){
+
+        if(
+            username === "admin" &&
+            password === "admin123"
+        ){
+
+            localStorage.setItem("loggedIn","true");
+
+            alert("Staff Login Successful");
+
+            window.location.href =
+            "dashboard.html";
+
+        }
+
+        else{
+
+            alert("Invalid Staff Username or Password");
+
+        }
+
+        return;
+
+    }
+
+    // Student Login
+    if(role === "student"){
+
+        if(username === ""){
+
+            alert("Please Enter Student Name");
+
+            return;
+
+        }
+
+        localStorage.setItem(
+            "studentName",
+            username
+        );
+
+        alert("Student Login Successful");
+
+        window.location.href =
+        "attendance.html";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

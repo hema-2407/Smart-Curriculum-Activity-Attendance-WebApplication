@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Attendance Reports</h1>
+
+<br>
+
+<input
+    type="text"
+    id="searchBox"
+    placeholder="Search Student"
+    onkeyup="searchStudent()">
+
+<br><br>
+
+<div class="card">
+
+    <button onclick="downloadCSV()">
+        Download Attendance CSV
+    </button>
+
+    <br><br>
+
+    <!-- Attendance Report -->
+
+    <h2>Attendance Report</h2>
+
+    <table border="1" width="100%" id="reportTable">
+
+        <tr>
+            <th>Student</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Latitude</th>
+            <th>Longitude</th>
+        </tr>
+
+    </table>
+
+    <br><br>
+
+    <!-- Activity Report -->
+
+    <h2>Activity Reports</h2>
+
+    <table border="1" width="100%" id="activityTable">
+
+        <tr>
+            <th>Activity Name</th>
+            <th>Description</th>
+        </tr>
+
+    </table>
+
+    <br><br>
+
+    <!-- Curriculum Report -->
+
+    <h2>Curriculum Reports</h2>
+
+    <table border="1" width="100%" id="curriculumTable">
+
+        <tr>
+            <th>Subject</th>
+            <th>Progress (%)</th>
+        </tr>
+
+    </table>
+
+</div>
+
+<script>
+
+// ================= Attendance Report =================
+
+let attendance =
+JSON.parse(localStorage.getItem("attendance")) || [];
+
+let table =
+document.getElementById("reportTable");
+
+attendance.forEach(function(item){
+
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = item.student;
+    row.insertCell(1).innerHTML = item.status;
+    row.insertCell(2).innerHTML = item.date;
+    row.insertCell(3).innerHTML = item.time;
+    row.insertCell(4).innerHTML = item.latitude;
+    row.insertCell(5).innerHTML = item.longitude;
+
+});
+
+// ================= Activity Report =================
+
+let activities =
+JSON.parse(localStorage.getItem("activities")) || [];
+
+let activityTable =
+document.getElementById("activityTable");
+
+activities.forEach(function(item){
+
+    let row = activityTable.insertRow();
+
+    row.insertCell(0).innerHTML = item.activity;
+    row.insertCell(1).innerHTML = item.description;
+
+});
+
+// ================= Curriculum Report =================
+
+let curriculum =
+JSON.parse(localStorage.getItem("curriculum")) || [];
+
+let curriculumTable =
+document.getElementById("curriculumTable");
+
+curriculum.forEach(function(item){
+
+    let row = curriculumTable.insertRow();
+
+    row.insertCell(0).innerHTML = item.subject;
+    row.insertCell(1).innerHTML = item.progress + "%";
+
+});
+
+// ================= Download CSV =================
+
+function downloadCSV(){
+
+    let csv =
+"Student,Status,Date,Time,Latitude,Longitude\n";
+
+    attendance.forEach(function(item){
+
+        csv +=
+        item.student + "," +
+        item.status + "," +
+        item.date + "," +
+        item.time + "," +
+        item.latitude + "," +
+        item.longitude + "\n";
+
+    });
+
+    let blob =
+    new Blob([csv],{
+        type:"text/csv"
+    });
+
+    let link =
+    document.createElement("a");
+
+    link.href =
+    window.URL.createObjectURL(blob);
+
+    link.download =
+    "Attendance_Report.csv";
+
+    link.click();
+
+}
+
+// ================= Search =================
+
+function searchStudent(){
+
+    let input =
+    document.getElementById("searchBox").value.toLowerCase();
+
+    let rows =
+    document.getElementById("reportTable").rows;
+
+    for(let i=1;i<rows.length;i++){
+
+        let student =
+        rows[i].cells[0].innerHTML.toLowerCase();
+
+        if(student.includes(input)){
+
+            rows[i].style.display="";
+
+        }
+
+        else{
+
+            rows[i].style.display="none";
+
+        }
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

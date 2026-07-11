@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Smart Curriculum Activity & Attendance Web Application</h1>
+
+<h2>Student Registration</h2>
+
+<div class="card">
+
+    <label>Student Name</label><br>
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter Student Name">
+
+    <br><br>
+
+    <label>Email</label><br>
+    <input
+        type="email"
+        id="email"
+        placeholder="Enter Email">
+
+    <br><br>
+
+    <label>Password</label><br>
+    <input
+        type="password"
+        id="password"
+        placeholder="Enter Password">
+
+    <br><br>
+
+    <button onclick="registerStudent()">
+        Register
+    </button>
+
+    <br><br>
+
+    <button onclick="window.location.href='index.html'">
+        Back to Login
+    </button>
+
+</div>
+
+<script>
+
+function registerStudent(){
+    alert("Register Button Working");
+
+    let name =
+    document.getElementById("name").value;
+
+    let email =
+    document.getElementById("email").value;
+
+    let password =
+    document.getElementById("password").value;
+    let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+if(!emailPattern.test(email)){
+
+    alert("Please Enter Valid Email Address");
+
+    return;
+
+}
+
+    if(name=="" || email=="" || password==""){
+
+        alert("Please Fill All Fields");
+        return;
+
+    }
+
+    let students =
+    JSON.parse(localStorage.getItem("students")) || [];
+
+    let alreadyExists =
+    students.find(student => student.email === email);
+
+    if(alreadyExists){
+
+        alert("Email Already Registered");
+        return;
+
+    }
+
+    students.push({
+
+        name:name,
+        email:email,
+        password:password
+
+    });
+
+    localStorage.setItem(
+        "students",
+        JSON.stringify(students)
+    );
+
+    alert("Student Registered Successfully");
+
+    window.location.href = "index.html";
+
+}
+
+</script>
+
+</body>
+</html>
